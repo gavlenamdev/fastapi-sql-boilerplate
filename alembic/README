@@ -1,0 +1,2 @@
+Alembic migrations for the FastAPI SQL boilerplate.
+Run `scripts/makemigration.sh "message"` after model changes and `scripts/migrate.sh` to apply.

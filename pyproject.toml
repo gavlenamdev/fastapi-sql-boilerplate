@@ -1,0 +1,75 @@
+[tool.poetry]
+name = "fastapi-sql-boilerplate"
+version = "0.1.0"
+description = "FastAPI + MySQL boilerplate with async SQLAlchemy, Alembic, and JWT"
+authors = ["Sigmobird <dev@example.com>"]
+readme = "README.md"
+packages = [{ include = "app", from = "src" }]
+
+[tool.poetry.dependencies]
+python = "^3.12"
+fastapi = "^0.116.1"
+uvicorn = { extras = ["standard"], version = "^0.35.0" }
+sqlalchemy = { extras = ["asyncio"], version = "^2.0.43" }
+asyncmy = "^0.2.10"
+pymysql = "^1.1.1"
+alembic = "^1.16.4"
+dependency-injector = "^4.48.1"
+pydantic = { extras = ["email"], version = "^2.11.7" }
+pydantic-settings = "^2.10.1"
+pyjwt = "^2.10.1"
+pwdlib = { extras = ["bcrypt"], version = "^0.2.1" }
+greenlet = "^3.2.4"
+
+[tool.poetry.group.dev.dependencies]
+ruff = "^0.12.10"
+pre-commit = "^4.3.0"
+
+[tool.poetry.group.test.dependencies]
+pytest = "^8.4.1"
+pytest-asyncio = "^1.1.0"
+pytest-cov = "^6.2.1"
+httpx = "^0.28.1"
+asgi-lifespan = "^2.1.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests", "alembic"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC"]
+ignore = ["B008"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["src/app"]
+omit = [
+    "src/app/__init__.py",
+]
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true
+skip_empty = true
+exclude_lines = [
+    "pragma: no cover",
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
+]
